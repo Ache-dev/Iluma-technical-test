@@ -464,7 +464,7 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
     # Capacity Breach Summary (Rows 14-18)
     ws4["A14"] = "Warehouse Single-Order Capacity Breaches (Live Formulas)"
     ws4["A14"].font = _FONT_BOLD
-    for c_idx, h in enumerate(["Center", "Center Name", "Capacity (Units)", "Single-Order Breaches", "DQ Flags Total (All POs)"], start=1):
+    for c_idx, h in enumerate(["Center", "Center Name", "Capacity (Units)", "Single-Order Breaches", "PO Lines (All)"], start=1):
         ws4.cell(15, c_idx, h)
     _style_header_row(ws4, 15, 5, fill=_FILL_NAVY)
     rng_ctr = f"'03_Order_Economics'!$D$2:$D${last_r}"
@@ -534,6 +534,13 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
 
     for ws in wb.worksheets:
         _auto_fit_columns(ws)
+
+    # Guide descriptions are long: wrap them so nothing is cut off
+    ws0.column_dimensions["B"].width = 48
+    for r_idx in range(12, 17):
+        ws0.row_dimensions[r_idx].height = 28
+        for col in "ABC":
+            ws0[f"{col}{r_idx}"].alignment = Alignment(vertical="center", wrap_text=True)
 
     wb.save(out)
     _store_computed_values(out)
