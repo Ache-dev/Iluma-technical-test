@@ -535,6 +535,11 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
     for ws in wb.worksheets:
         _auto_fit_columns(ws)
 
+    # Walkthrough labels and headers must be fully readable
+    ws5.column_dimensions["A"].width = 52
+    ws5.column_dimensions["B"].width = ws5.column_dimensions["C"].width = 46
+    ws5.row_dimensions[4].height = 32
+
     # Guide descriptions are long: wrap them so nothing is cut off
     ws0.column_dimensions["B"].width = 48
     for r_idx in range(12, 17):
