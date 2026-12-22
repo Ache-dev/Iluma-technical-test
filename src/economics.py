@@ -238,14 +238,16 @@ def model_shared_capacity(econ_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataF
 
         peak_block_idx = int(np.argmax(block_occ))
         peak_lin_idx = int(np.argmax(linear_occ))
+        max_order_row = grp.loc[grp["OrderQuantity"].idxmax()]
         summary_records.append(
             {
                 "Center": center,
                 "CenterName": cname,
                 "CapacityUnits": cap,
                 "SingleOrderBreaches": int(grp["dq_single_order_over_capacity"].sum()),
-                "MaxSingleOrderUnits": float(grp["OrderQuantity"].max()),
-                "MaxSingleOrderPct": float(grp["OrderQuantity"].max() / cap),
+                "MaxSingleOrderPO": str(max_order_row["POSampleID"]),
+                "MaxSingleOrderUnits": float(max_order_row["OrderQuantity"]),
+                "MaxSingleOrderPct": float(max_order_row["OrderQuantity"] / cap),
                 "PeakBlockUnits": float(block_occ[peak_block_idx]),
                 "PeakBlockPct": float(block_occ[peak_block_idx] / cap),
                 "PeakBlockDate": all_dates[peak_block_idx].strftime("%Y-%m-%d"),
@@ -282,3 +284,18 @@ def run_robustness_checks(econ_df: pd.DataFrame) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(checks)
+
+
+def summarize_q3_benchmark_lag(econ_df: pd.DataFrame) -> dict[str, float | int]:
+    """Quantify Q3 (Jul-Sep 2024) Spot exposure to Q2 benchmark cutoff staleness."""
+    core_spot = econ_df[econ_df["in_core_physical_universe"] & (econ_df["BuyingMode"] == "Spot")]
+    q3_spot = core_spot[core_spot["OrderDate"] >= pd.Timestamp("2024-07-01")]
+    lags = q3_spot["BenchmarkLagDays"].dropna()
+    return {
+        "total_core_spot": int(len(core_spot)),
+        "q3_core_spot": int(len(q3_spot)),
+        "q3_spot_with_bench": int(lags.count()),
+        "median_lag_days": float(lags.median()),
+        "min_lag_days": int(lags.min()),
+        "max_lag_days": int(lags.max()),
+    }

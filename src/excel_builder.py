@@ -7,10 +7,11 @@ from pathlib import Path
 import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.formula import ArrayFormula
+import pandas as pd
 
 from src.config import ANALYSIS_DIR, BRAND_COLORS
-from src.data_quality import build_conformed_po, load_raw_datasets
-from src.economics import compute_order_economics, match_price_benchmarks
+from src.data_quality import load_raw_datasets
 
 OUTPUT_XLSX = ANALYSIS_DIR / "procurement_working_model.xlsx"
 
@@ -62,6 +63,20 @@ def _auto_fit_columns(ws, min_width: int = 11, max_width: int = 34) -> None:
         ws.column_dimensions[col_letter].width = max(min_width, min(max_width, longest + 3))
 
 
+def _contract_median_expr(value_col: str, match_col: str, match_cell: str, last_row: int) -> str:
+    """Array expression: median of value_col over complete physical Contract orders."""
+    rng = lambda c: f"'03_Order_Economics'!${c}$2:${c}${last_row}"
+    return (
+        f'MEDIAN(IF(({rng("S")}=1)*({rng("C")}="Contract")*({rng(match_col)}={match_cell}),'
+        f'{rng(value_col)}))'
+    )
+
+
+def _median_contract(cell, value_col: str, match_col: str, match_cell: str, last_row: int) -> None:
+    expr = _contract_median_expr(value_col, match_col, match_cell, last_row)
+    cell.value = ArrayFormula(cell.coordinate, f"={expr}")
+
+
 def build_working_workbook(output_path: Path | None = None) -> Path:
     """Create analysis/procurement_working_model.xlsx with 6 formula-driven sheets."""
     out = output_path or OUTPUT_XLSX
@@ -73,16 +88,11 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
     benchmarks = ds["benchmarks"].copy()
     capacities = ds["capacities"].copy()
 
-    # Compute exact Contract medians for reference table (inputs to apples-to-apples baseline)
-    po_clean = build_conformed_po(ds)
-    econ = compute_order_economics(match_price_benchmarks(po_clean, benchmarks))
-    contract_core = econ[econ["in_core_physical_universe"] & (econ["BuyingMode"] == "Contract")]
-    cat_med_transport = contract_core.groupby("Category")["TransportCostPerUnit"].median().to_dict()
-    cat_med_days = contract_core.groupby("Category")["DaysInStorage"].median().to_dict()
-    mat_med_price = contract_core.groupby("MaterialCode")["UnitPriceUSD"].median().to_dict()
-    cat_med_price = contract_core.groupby("Category")["UnitPriceUSD"].median().to_dict()
+    # Real dates, not text: the benchmark lookup and date-window flag compare against them
+    po_raw["OrderDate"] = pd.to_datetime(po_raw["OrderDate"])
 
     wb = openpyxl.Workbook()
+    wb.calculation.fullCalcOnLoad = True
     # Remove default sheet
     wb.remove(wb.active)
 
@@ -170,10 +180,7 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
         ws2.cell(1, c_idx, cname)
     _style_header_row(ws2, 1, len(mat_cols))
     for r_idx, row in enumerate(materials.itertuples(index=False), start=2):
-        mcode = row.MaterialCode
-        mcat = row.Category
-        fallback_p = mat_med_price.get(mcode, cat_med_price.get(mcat, None))
-        vals = list(row) + [fallback_p]
+        vals = list(row) + [None]  # column J gets a live formula below
         for c_idx, val in enumerate(vals, start=1):
             c = ws2.cell(r_idx, c_idx, None if (isinstance(val, float) and val != val) else val)
             c.font = _FONT_BODY
@@ -217,10 +224,19 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
         cell.fill, cell.font, cell.border = _FILL_FOREST, _FONT_HDR, _BORDER_CELL
     for r_idx, cat in enumerate(["Raw Materials", "Packaging", "MRO / Spare Parts"], start=2):
         ws2.cell(r_idx, cb_start, cat).font = _FONT_BOLD
-        ws2.cell(r_idx, cb_start + 1, float(cat_med_transport[cat])).number_format = "$#,##0.0000"
-        ws2.cell(r_idx, cb_start + 2, float(cat_med_days[cat])).number_format = "0.0"
+        for col, src_col, fmt in ((cb_start + 1, "W", "$#,##0.0000"), (cb_start + 2, "K", "0.0")):
+            _median_contract(ws2.cell(r_idx, col), src_col, "G", f"Z{r_idx}", len(po_raw) + 1)
+            ws2.cell(r_idx, col).number_format = fmt
         for offset in range(3):
             ws2.cell(r_idx, cb_start + offset).border = _BORDER_CELL
+
+    # Contract fallback price: median for the material, else for its category
+    last = len(po_raw) + 1
+    for r_idx in range(2, len(materials) + 2):
+        by_mat = _contract_median_expr("I", "F", f"A{r_idx}", last)
+        by_cat = _contract_median_expr("I", "G", f"C{r_idx}", last)
+        ref = f"J{r_idx}"
+        ws2[ref] = ArrayFormula(ref, f'=IFERROR({by_mat},IFERROR({by_cat},""))')
 
     ws2.freeze_panes = "A2"
 
@@ -346,7 +362,7 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
     ws4 = wb.create_sheet("04_Category_Summary")
     ws4["A1"] = "Executive Summary — Category x Buying Mode (Live Formulas)"
     ws4["A1"].font = _FONT_TITLE
-    ws4["A2"] = "Dynamic Write-off column responds immediately to 00_README_Assumptions!$B$6."
+    ws4["A2"] = "Dynamic Write-off responds to 00_README_Assumptions!$B$6. Note: Mean Days uses standard AVERAGEIFS (order-level medians are reported in Task 1 & Python)."
     ws4["A2"].font = _FONT_SUBTITLE
 
     sum_headers = [
@@ -356,7 +372,7 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
         "Total Units",
         "Expired Orders",
         "Expired %",
-        "Avg Days in Storage",
+        "Mean Days in Storage",
         "Total Purchase (USD)",
         "Total Storage (USD)",
         "Total Cost Dynamic (USD)",
@@ -483,7 +499,7 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
         ("Material Shelf Life (Days)", "L", "L", "0"),
         ("Daily Storage Rate (USD/u/day)", "M", "M", "$#,##0.0000"),
         ("+ Storage Cost / Unit (USD/u)", "X", "X", "$#,##0.00"),
-        ("= Effective Spot Unit Cost (0% Write-off)", "AA", "AA", "$#,##0.00"),
+        ("Effective Spot Unit Cost (0% Write-off)", "AA", "AA", "$#,##0.00"),
         ("Contract Reference Effective Unit Cost", "AE", "AE", "$#,##0.00"),
         ("Net Savings / (Loss) per Unit (0% Write-off)", "AF", "AF", "$#,##0.00"),
         ("Total Net Savings / (Loss) — Dynamic Write-off", "AG", "AG", "$#,##0.00"),
@@ -493,7 +509,7 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
     ]
     po_id_rng = f"'03_Order_Economics'!$A$2:$A${last_r}"
     for r_i, (label, col_a, col_b, num_fmt) in enumerate(wt_rows, start=5):
-        ws5.cell(r_i, 1, label).font = _FONT_BOLD if label.startswith(("=", "Net", "Total")) else _FONT_BODY
+        ws5.cell(r_i, 1, label).font = _FONT_BOLD if label.startswith(("Effective", "Net", "Total")) else _FONT_BODY
         ws5.cell(r_i, 1).border = _BORDER_CELL
         if r_i == 5:
             ws5.cell(r_i, 2, col_a).font = _FONT_BOLD
@@ -501,13 +517,13 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
         else:
             ws5.cell(r_i, 2, f"=INDEX('03_Order_Economics'!${col_a}$2:${col_a}${last_r},MATCH($B$5,{po_id_rng},0))")
             ws5.cell(r_i, 3, f"=INDEX('03_Order_Economics'!${col_b}$2:${col_b}${last_r},MATCH($C$5,{po_id_rng},0))")
-            ws5.cell(r_i, 2).font = _FONT_BOLD if label.startswith(("=", "Net", "Total")) else _FONT_BODY
-            ws5.cell(r_i, 3).font = _FONT_BOLD if label.startswith(("=", "Net", "Total")) else _FONT_BODY
+            ws5.cell(r_i, 2).font = _FONT_BOLD if label.startswith(("Effective", "Net", "Total")) else _FONT_BODY
+            ws5.cell(r_i, 3).font = _FONT_BOLD if label.startswith(("Effective", "Net", "Total")) else _FONT_BODY
         for c_i in (2, 3):
             ws5.cell(r_i, c_i).number_format = num_fmt
             ws5.cell(r_i, c_i).border = _BORDER_CELL
             ws5.cell(r_i, c_i).alignment = Alignment(horizontal="right" if num_fmt != "@" else "center")
-        if label.startswith(("=", "Net")):
+        if label.startswith(("Effective", "Net")):
             for c_i in range(1, 4):
                 ws5.cell(r_i, c_i).fill = _FILL_SURFACE
 
