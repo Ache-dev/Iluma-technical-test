@@ -7,7 +7,7 @@ import openpyxl
 
 from src.data_quality import build_conformed_po, load_raw_datasets
 from src.economics import compute_order_economics, match_price_benchmarks, summarize_by_category_mode
-from src.excel_builder import build_working_workbook
+from src.excel_builder import OUTPUT_XLSX, build_working_workbook
 
 EXCEL_ERRORS = {"#REF!", "#DIV/0!", "#VALUE!", "#N/A", "#NAME?", "#NUM!"}
 
@@ -31,8 +31,9 @@ def _recalc_with_excel_com(xlsx_path: Path, writeoff_rate: float | None = None) 
     return res.returncode == 0
 
 
-def test_excel_formulas_reconciliation_and_sensitivity():
-    xlsx = build_working_workbook()
+def test_excel_formulas_reconciliation_and_sensitivity(tmp_path: Path):
+    assert OUTPUT_XLSX.exists() and OUTPUT_XLSX.stat().st_size > 0
+    xlsx = build_working_workbook(tmp_path / "procurement_working_model.xlsx")
     assert xlsx.exists()
 
     # 1. Verify formulas exist, parentheses are balanced, and sheet refs are valid

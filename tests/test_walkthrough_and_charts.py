@@ -1,5 +1,8 @@
 """Independent arithmetic walkthrough verification and chart generation tests (TASK-2.3)."""
 
+from pathlib import Path
+
+from src.config import FIGURES_DIR
 from src.data_quality import build_conformed_po, load_raw_datasets
 from src.economics import (
     compute_order_economics,
@@ -7,10 +10,15 @@ from src.economics import (
     model_shared_capacity,
     summarize_by_category_mode,
 )
-from src.visualization import build_walkthrough_table, generate_all_charts
+from src.visualization import (
+    build_walkthrough_table,
+    plot_capacity_utilization,
+    plot_storage_vs_shelflife,
+    plot_unit_cost_decomposition,
+)
 
 
-def test_walkthrough_manual_arithmetic_and_charts():
+def test_walkthrough_manual_arithmetic_and_charts(tmp_path: Path):
     ds = load_raw_datasets()
     econ = compute_order_economics(match_price_benchmarks(build_conformed_po(ds), ds["benchmarks"]))
     wt = build_walkthrough_table(econ, ("PO10005-S", "PO10011-N")).set_index("POSampleID")
@@ -33,10 +41,21 @@ def test_walkthrough_manual_arithmetic_and_charts():
     assert bool(r2["is_expired"]) is False
     assert r2["NetSavingsPerUnit_NoWriteOff"] > 0
 
-    # Generate and confirm all 3 executive charts exist and are non-empty PNGs
+    # Confirm committed deliverable figures exist and builder renders cleanly into tmp_path
+    for fn in (
+        "01_unit_cost_decomposition.png",
+        "02_storage_vs_shelflife.png",
+        "03_warehouse_capacity_utilization.png",
+    ):
+        committed = FIGURES_DIR / fn
+        assert committed.exists() and committed.stat().st_size > 15_000
+
     cat_sum = summarize_by_category_mode(econ)
     daily_cap, cap_sum = model_shared_capacity(econ)
-    paths = generate_all_charts(econ, cat_sum, daily_cap, cap_sum)
-    assert len(paths) == 3
+    paths = [
+        plot_unit_cost_decomposition(cat_sum, tmp_path / "01.png"),
+        plot_storage_vs_shelflife(econ, tmp_path / "02.png"),
+        plot_capacity_utilization(daily_cap, cap_sum, tmp_path / "03.png"),
+    ]
     for p in paths:
         assert p.exists() and p.stat().st_size > 15_000
