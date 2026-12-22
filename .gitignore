@@ -1,7 +1,6 @@
 # Local AI / agent tooling & brand archive (excluded from deliverable repo)
 .agent/
 .agents/
-.claude/
 .gemini/
 .impeccable/
 Style-Iluma.7z
