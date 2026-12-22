@@ -55,7 +55,8 @@ flowchart LR
 
 ### Executive Verdict
 Opportunistic (`Spot`) purchasing is **not uniformly profitable or unprofitable—its economics split sharply by material perishability and daily holding cost**:
-- **Value Destroyed in `Raw Materials` (`n = 19`):** Even under a conservative **`$0` write-off floor**, prolonged storage (`114` median days vs. `24` days on `Contract`, at high daily rates of `$0.0265–$0.0629/u/day`) adds **`$5.35/u` median holding cost**, wiping out the `15.1%` headline price discount (`-$0.70/u` median net; **`-$193,793`** total at 0% write-off, or **`-$45,008`** excluding 2 capacity-breaching outliers). Worse, **84.2% (16/19)** exceed their `42–90` day shelf life, exposing the business to **`-$508,516`** (Proportional excess-days proxy) up to **`-$2,418,297`** (100% full-batch write-off).
+- **Money Lost in `Raw Materials` (`n = 19`):** Even under a conservative **`$0` write-off floor**, prolonged storage (`114` median days vs. `24` days on `Contract`, at high daily rates of `$0.0265–$0.0629/u/day`) adds **`$5.35/u` median holding cost**, wiping out the `15.1%` headline price discount (`-$0.70/u` median net; **`-$193,793`** total at 0% write-off, or **`-$45,008`** excluding 2 capacity-breaching outliers). Worse, **84.2% (16/19)** exceed their `42–90` day shelf life, exposing the business to **`-$508,516`** (Proportional excess-days proxy) up to **`-$2,418,297`** (100% full-batch write-off).
+  Conditions: 6 of 19 saved money before write-off, including all 3 consumed within shelf life; median break-even stay is about 76 days. One order (`PO10139-S`) is 71% of the loss.
 - **Value Created in `Packaging` (`n = 15`) & `MRO / Spare Parts` (`n = 10`):** Long shelf lives (`828–2,369` days → **0% expired**) and ~7–10× lower storage rates (`$0.0034–$0.0118/u/day`) keep holding costs modest (`$0.58/u` and `$0.84/u`), preserving **`+$1.39/u` (`+$57,633` total)** in Packaging and **`+$2.32/u` (`+$40,112` total)** in MRO—**completely invariant across 0%–100% write-off scenarios**.
 
 ### Category × Buying Mode Economic Summary (`n = 117` Complete Physical POs)
@@ -129,7 +130,7 @@ Both representative `Spot` orders can be verified directly on tab `05_Walkthroug
 1. **Gap 1 — Missing Expiry / Disposal Cost (`Write-off`):** Evaluated first at a conservative **`$0` write-off floor** (proving `Raw Materials Spot` already loses money before any spoilage penalty), followed by explicit sensitivity layers on expired lots (`DaysInStorage > ShelfLifeDays`): **Proportional** (`(Days - ShelfLife) / Days`, simulating gradual drawdown), **25%**, **50%**, and **100%** (strict regulated-lot rejection).
 2. **Gap 2 — Warehouse Storage Capacity Rules:** Analyzed at two transparent levels:
    - *Level 1 (Absolute single-order breach):* **3 `Spot` orders** individually exceed 100% of their entire center's capacity even if the warehouse were completely empty: `PO10072-P` (`19,043 > 18,000 u`, **105.8%**), `PO10139-S` (`43,496 > 42,000 u`, **103.6%**), and `PO10156-N` (`60,785 > 60,000 u`, **101.3%**).
-   - *Level 2 (Shared concurrent occupancy):* Modeling active physical lots across `[OrderDate, OrderDate + DaysInStorage)` breaches 100% capacity at **all 3 centers in May 2024** under both a **Block upper bound** (`196.7%` Port `P` [96d], `142.7%` South `S` [95d], `123.1%` North `N` [92d]) and a **50% Linear drawdown proxy** (`139.5%` `P`, `121.1%` `S`, `110.7%` `N`). *Explicit caveats:* Jan-1 opening stock, delivery lead times, and zone fungibility are unobserved.
+   - *Level 2 (Shared concurrent occupancy):* Modeling active physical lots across `[OrderDate, OrderDate + DaysInStorage)` exceeds 100% capacity at **all 3 centers in H1 2024** under both a **Block upper bound** (peaks in May: `196.7%` Port `P` [96d], `142.7%` South `S` [95d], `123.1%` North `N` [92d]) and a **50% Linear drawdown proxy** (peaks February–March: `139.5%` `P`, `121.1%` `S`, `110.7%` `N`). *Explicit caveats:* Jan-1 opening stock, delivery lead times, and zone fungibility are unobserved.
 
 ### Programmatic Data Quality Ledger (`DQ-1` to `DQ-9`)
 
@@ -293,7 +294,8 @@ erDiagram
 
 ```bash
 pip install -r requirements.txt
-pytest -v
+pytest -v                  # Excel value reconciliation needs LibreOffice; skipped (and reported) without it
+python scripts/build_pdfs.py  # rebuild the PDFs with headless Edge/Chrome
 ```
 
 | Test Module | What It Guarantees |
