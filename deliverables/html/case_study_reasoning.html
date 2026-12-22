@@ -308,8 +308,8 @@
       <div class="card">
         <h3>Explicit Decisions on Both Deliberate Brief Gaps</h3>
         <ul>
-          <li><strong>Gap 1 (Write-off):</strong> Modeled $0 floor first, then Proportional (<code>ExcessDays/Days</code>), 25%, 50%, 100%. Excluding the 2 Raw Material capacity outliers (n=17), Spot still loses <strong>-$45.0K</strong> (0% WO) to <strong>-$148.0K</strong> (Prop.) / <strong>-$272.9K</strong> (100% WO).</li>
-          <li><strong>Gap 2 (Capacity):</strong> <em>Level 1:</em> 3 Spot POs individually exceed 100% capacity (<code>PO10072-P</code> 105.8%, <code>PO10139-S</code> 103.6%, <code>PO10156-N</code> 101.3%). <em>Level 2:</em> Shared daily occupancy (zero Jan-1 stock, OrderDate=receipt) peaks at <strong>197% P / 143% S / 123% N</strong> (Block, May) and <strong>140% P / 121% S / 111% N</strong> (Linear 50%, Feb–Mar). Without those 3 orders no center passes 100% (30% N / 39% S / 91% P): confirm they are not entry errors or split deliveries.</li>
+          <li><strong>Gap 1 (Write-off):</strong> Modeled $0 floor first, then Proportional (<code>ExcessDays/Days</code>), 25%, 50%, 100% (100% is a theoretical ceiling: these lots were used). Excluding the 2 Raw Material capacity outliers (n=17), Spot still loses <strong>-$45.0K</strong> (0% WO) to <strong>-$148.0K</strong> (Prop.) / <strong>-$272.9K</strong> (100% WO).</li>
+          <li><strong>Gap 2 (Capacity):</strong> <em>Level 1:</em> 3 Spot POs individually exceed 100% capacity (<code>PO10072-P</code> 105.8%, <code>PO10139-S</code> 103.6%, <code>PO10156-N</code> 101.3%). <em>Level 2:</em> Shared daily occupancy (zero Jan-1 stock, OrderDate=receipt) peaks at <strong>197% P / 143% S / 123% N</strong> (Block, May) and <strong>140% P / 121% S / 111% N</strong> (Linear 50%, Feb–Mar). Without those 3 orders no center passes 100% (30% N / 39% S / 91% P): verify them first.</li>
         </ul>
       </div>
       <div class="card">

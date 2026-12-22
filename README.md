@@ -45,7 +45,7 @@ Example, `PO10005-S`: $6.54 + $0.48 + 150 days × $0.0614 = **$16.23 per unit**,
 
 ## The two gaps left open by the brief
 
-- **Write-off cost:** not provided. Results are shown at $0 first, then proportional to the days past shelf life, and at 100% of the lot value (the notebook also shows 25% and 50%).
+- **Write-off cost:** not provided. Results are shown at $0 first, then proportional to the days past shelf life, and at 100% of the lot value (the notebook also shows 25% and 50%). The 100% case is a theoretical upper bound, not an expected loss: days in storage run until the batch was used.
 - **Storage capacity:** tested per order and as shared occupancy. Three orders are each larger than their whole warehouse. With shared occupancy all three centers exceed 100%, but **without those three orders none does**, so they should be confirmed with buyers first. The estimate assumes no opening stock and receipt on the order date.
 
 ![Estimated warehouse occupancy](analysis/figures/03_warehouse_capacity_utilization.png)
