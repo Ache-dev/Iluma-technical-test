@@ -57,6 +57,10 @@ def match_price_benchmarks(po_clean: pd.DataFrame, benchmarks: pd.DataFrame) -> 
     df["BenchmarkDate"] = ref_dates
     df["BenchmarkType"] = ref_types
     df["BenchmarkLagDays"] = lag_days
+    # Median of the material's reference prices across all centers, for pairs with no own benchmark
+    df["MaterialBenchmarkUSD"] = df["MaterialCode"].map(
+        bench_long.groupby("MaterialCode")["ReferencePriceUSD"].median()
+    )
     df["DiscountPct_vs_Bench"] = np.where(
         df["ReferencePriceUSD"].notna(),
         (df["ReferencePriceUSD"] - df["UnitPriceUSD"]) / df["ReferencePriceUSD"],
@@ -91,10 +95,12 @@ def compute_order_economics(po_with_bench: pd.DataFrame) -> pd.DataFrame:
     mat_contract_price = contract_core.groupby("MaterialCode")["UnitPriceUSD"].median()
     cat_contract_price = contract_core.groupby("Category")["UnitPriceUSD"].median()
 
-    # Reference price uses direct benchmark where available, else material/category Contract median
-    contract_price_fallback = df["MaterialCode"].map(mat_contract_price).fillna(
-        df["Category"].map(cat_contract_price)
-    )
+    # Reference price uses the direct benchmark where available
+    # Fallback order: same-material Contract median, same material's benchmarks at
+    # other centers, and only then the category Contract median.
+    contract_price_fallback = df["MaterialCode"].map(mat_contract_price)
+    contract_price_fallback = contract_price_fallback.fillna(df["MaterialBenchmarkUSD"])
+    contract_price_fallback = contract_price_fallback.fillna(df["Category"].map(cat_contract_price))
     df["ContractRef_UnitPrice"] = np.where(
         core, df["ReferencePriceUSD"].fillna(contract_price_fallback), np.nan
     )

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 import openpyxl
@@ -230,13 +233,15 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
         for offset in range(3):
             ws2.cell(r_idx, cb_start + offset).border = _BORDER_CELL
 
-    # Contract fallback price: median for the material, else for its category
+    # Fallback price: material Contract median, else its benchmarks at any center, else category median
     last = len(po_raw) + 1
     for r_idx in range(2, len(materials) + 2):
         by_mat = _contract_median_expr("I", "F", f"A{r_idx}", last)
         by_cat = _contract_median_expr("I", "G", f"C{r_idx}", last)
         ref = f"J{r_idx}"
-        ws2[ref] = ArrayFormula(ref, f'=IFERROR({by_mat},IFERROR({by_cat},""))')
+        is_mat = f"$Q$2:$Q${len(benchmarks) + 1}=A{r_idx}"
+        prices = ",".join(f"IF({is_mat},${c}$2:${c}${len(benchmarks) + 1})" for c in "SUW")
+        ws2[ref] = ArrayFormula(ref, f'=IFERROR({by_mat},IFERROR(MEDIAN({prices}),IFERROR({by_cat},"")))')
 
     ws2.freeze_panes = "A2"
 
@@ -531,7 +536,28 @@ def build_working_workbook(output_path: Path | None = None) -> Path:
         _auto_fit_columns(ws)
 
     wb.save(out)
+    _store_computed_values(out)
     return out
+
+
+def find_soffice() -> str | None:
+    default = Path(r"C:\Program Files\LibreOffice\program\soffice.exe")
+    return shutil.which("soffice") or (str(default) if default.exists() else None)
+
+
+def _store_computed_values(xlsx: Path) -> None:
+    """Round-trip through LibreOffice so viewers that do not recalculate still see numbers."""
+    soffice = find_soffice()
+    if soffice is None:
+        print("LibreOffice not found: workbook saved without cached formula values")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(
+            [soffice, "--headless", f"-env:UserInstallation={(Path(tmp) / 'profile').as_uri()}",
+             "--convert-to", "xlsx", "--outdir", str(Path(tmp) / "out"), str(xlsx)],
+            check=True, capture_output=True, timeout=120,
+        )
+        shutil.copyfile(Path(tmp) / "out" / xlsx.name, xlsx)
 
 
 if __name__ == "__main__":

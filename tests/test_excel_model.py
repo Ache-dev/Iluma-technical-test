@@ -1,6 +1,5 @@
-"""Automated formula verification and Python-to-Excel reconciliation tests (TASK-3.1)."""
+"""Automated formula verification and Python-to-Excel reconciliation tests."""
 
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -9,14 +8,9 @@ import pytest
 
 from src.data_quality import build_conformed_po, load_raw_datasets
 from src.economics import compute_order_economics, match_price_benchmarks, summarize_by_category_mode
-from src.excel_builder import OUTPUT_XLSX, build_working_workbook
+from src.excel_builder import OUTPUT_XLSX, build_working_workbook, find_soffice
 
 EXCEL_ERRORS = {"#REF!", "#DIV/0!", "#VALUE!", "#N/A", "#NAME?", "#NUM!"}
-
-
-def _find_soffice() -> str | None:
-    default = Path(r"C:\Program Files\LibreOffice\program\soffice.exe")
-    return shutil.which("soffice") or (str(default) if default.exists() else None)
 
 
 def _recalc(soffice: str, xlsx: Path, out_dir: Path) -> openpyxl.Workbook:
@@ -65,8 +59,13 @@ def test_excel_formulas_reconciliation_and_sensitivity(tmp_path: Path):
     ws_sum = wb_f["04_Category_Summary"]
     assert str(ws_sum["K5"].value).startswith("=SUMIFS(")
 
+    # The file as delivered must already show values to viewers that do not recalculate
+    if find_soffice() is not None:
+        cached = openpyxl.load_workbook(xlsx, data_only=True)["04_Category_Summary"]
+        assert all(isinstance(cached.cell(r, 11).value, (int, float)) for r in range(5, 12))
+
     # Recalculate and reconcile against Python (< $0.01 USD)
-    soffice = _find_soffice()
+    soffice = find_soffice()
     if soffice is None:
         pytest.skip("LibreOffice not installed: Excel values were NOT reconciled")
 

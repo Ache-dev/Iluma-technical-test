@@ -104,11 +104,11 @@
   <div class="content">
 <div class="section"><h2>1. Where I Used AI</h2><ul><li>Data profiling, Python and Excel formula scaffolding, drafting options for the two gaps (write-off and capacity), English editing and chart/PDF layout.</li></ul></div>
 <div class="section"><h2>2. Where I Chose Not To</h2><ul><li>I did not let AI fill missing data: no imputed freight or storage days and no invented disposal cost. Write-off is shown as scenarios, and conclusions are framed as hypotheses for category buyers, because that judgment needs someone accountable for it.</li></ul></div>
-<div class="section warn"><h2>3. What AI Got Wrong or Left Incomplete</h2><ul><li><strong>Unfair comparison:</strong> An early AI calculation compared full <code>Spot</code> cost with the bare benchmark price, ignoring that <code>Contract</code> orders also pay freight and ~24–28 days of storage. I replaced it with a <code>Contract</code> total-cost baseline.</li><li><strong>Wrong Excel model:</strong> The AI-built workbook stored order dates as text, so it always picked the latest benchmark: Raw Materials Spot showed -$64K instead of -$194K. Its test passed because recalculation was silently skipped. Recalculating the file and comparing with Python exposed it; the test now does that.</li><li><strong>Overstated claim:</strong> The draft said both capacity models peak in May. Only the upper-bound model does; the linear one peaks in February–March.</li></ul></div>
+<div class="section warn"><h2>3. What AI Got Wrong or Left Incomplete</h2><ul><li><strong>Unfair comparison:</strong> An early AI calculation compared full <code>Spot</code> cost with the bare benchmark price, ignoring that <code>Contract</code> orders also pay freight and ~24–28 days of storage. I replaced it with a <code>Contract</code> total-cost baseline.</li><li><strong>Wrong Excel model:</strong> The AI-built workbook stored order dates as text, so it always picked the latest benchmark: Raw Materials Spot showed -$64K instead of -$194K. Its test passed because recalculation was silently skipped. Recalculating the file and comparing with Python exposed it; the test now does that.</li><li><strong>Inflated saving:</strong> An AI-written fallback priced a $5.50 carton order against the $15.25 median of all Packaging, inflating Packaging Spot savings from about $40K to $58K. A second, independent recalculation caught it.</li></ul></div>
 </div>
 
   <div class="footer">
-    <span class="conf">Confidential — Technical Case Study Deliverable | Iluma Alliance</span>
+    <span class="conf">Technical Case Study — Candidate Submission</span>
     <span>AI Usage Note (~½ page)</span>
   </div>
 </div>

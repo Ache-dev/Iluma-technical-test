@@ -1,4 +1,4 @@
-"""Automated verification tests for TASK-2.1 (DQ-1 to DQ-9)."""
+"""Automated verification tests (DQ-1 to DQ-9)."""
 
 from src.data_quality import (
     build_conformed_po,

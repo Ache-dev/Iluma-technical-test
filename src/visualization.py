@@ -292,7 +292,7 @@ def plot_storage_vs_shelflife(econ_df: pd.DataFrame, output_path: Path | None = 
     ax1.grid(color=BRAND_COLORS["cool_gray"], linestyle="--", linewidth=0.5, alpha=0.5)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor=BRAND_COLORS["cool_gray"], fontsize=8.2)
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=3, frameon=False, fontsize=8.2)
 
     # Right panel: Packaging & MRO (durable) — dynamic counts & annotations
     dur = core[core["Category"].isin(["Packaging", "MRO / Spare Parts"])]
@@ -339,7 +339,7 @@ def plot_storage_vs_shelflife(econ_df: pd.DataFrame, output_path: Path | None = 
     ax2.grid(color=BRAND_COLORS["cool_gray"], linestyle="--", linewidth=0.5, alpha=0.5)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor=BRAND_COLORS["cool_gray"], fontsize=8.2)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=3, frameon=False, fontsize=8.2)
 
     fig.suptitle(
         "Shelf-Life Exposure Separates High-Risk Raw Material Spot Buys from Safe Packaging & MRO Buys",
@@ -413,7 +413,7 @@ def plot_capacity_utilization(
         )
         ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
-        ax.set_ylim(0, 248)
+        ax.set_ylim(0, 300)
         ax.grid(color=BRAND_COLORS["cool_gray"], linestyle="--", linewidth=0.5, alpha=0.5)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)

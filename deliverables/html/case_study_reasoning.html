@@ -241,7 +241,7 @@
 
   <div class="content">
     <div class="verdict">
-      <strong>Executive Verdict:</strong> Spot purchasing is <strong>structurally split by perishability and storage cost</strong>. On an apples-to-apples landed + holding cost basis, <strong>Raw Materials Spot loses money even at $0 write-off</strong> (-$193.8K; 84.2% expired), whereas <strong>Packaging (+$57.6K) and MRO / Spare Parts (+$40.1K) Spot genuinely create value</strong> with 0% expiry—provided order sizes respect warehouse capacity and price benchmarks.
+      <strong>Executive Verdict:</strong> Spot purchasing is <strong>structurally split by perishability and storage cost</strong>. On an apples-to-apples landed + holding cost basis, <strong>Raw Materials Spot loses money even at $0 write-off</strong> (-$193.8K; 84.2% expired), whereas <strong>Packaging (+$39.8K) and MRO / Spare Parts (+$40.1K) Spot genuinely create value</strong> with 0% expiry—provided order sizes respect warehouse capacity and price benchmarks.
     </div>
 
     <div class="kpi-row">
@@ -252,8 +252,8 @@
       </div>
       <div class="kpi good">
         <div class="k-label">Packaging &amp; MRO Spot (n=25)</div>
-        <div class="k-val">+$97,745 <span style="font-size:8pt;font-weight:500;">Net</span></div>
-        <div class="k-sub">+$1.39/u (Packaging) &amp; +$2.32/u (MRO) median. 0% expired; invariant across 0%–100% write-off.</div>
+        <div class="k-val">+$79,890 <span style="font-size:8pt;font-weight:500;">Net</span></div>
+        <div class="k-sub">+$0.89/u (Packaging) &amp; +$2.32/u (MRO) median. 0% expired; invariant across 0%–100% write-off.</div>
       </div>
       <div class="kpi navy">
         <div class="k-label">Warehouse Capacity Risk</div>
@@ -264,7 +264,7 @@
 
     <h2>Claim 1 — Category Perishability &amp; Holding Cost Drive Spot Profitability (Apples-to-Apples)</h2>
     <p style="font-size:7.9pt;color:#4A5568;margin-bottom:3px;">
-      <strong>Method:</strong> Effective Spot unit cost (<code>UnitPrice + Transport/Qty + Days&times;StorageRate</code>) is compared against a Contract total-cost baseline (<code>RefPrice + Cat. Median Contract Transport/u + Cat. Median Contract Days&times;StorageRate</code>). Direct benchmarks match the latest date &le; OrderDate (if none precedes the order, the earliest later one: 12 of 117; if the pair has none, Contract median price). Excludes 22 Logistics Services, 18 UNKNOWN, and 8 incomplete physical POs.
+      <strong>Method:</strong> Effective Spot unit cost (<code>UnitPrice + Transport/Qty + Days&times;StorageRate</code>) is compared against a Contract total-cost baseline (<code>RefPrice + Cat. Median Contract Transport/u + Cat. Median Contract Days&times;StorageRate</code>). Direct benchmarks match the latest date &le; OrderDate (if none precedes the order, the earliest later one: 12 of 117; if the pair has none, the same material's Contract median price, else its benchmarks at other centers). Excludes 22 Logistics Services, 18 UNKNOWN, and 8 incomplete physical POs.
     </p>
     <table>
       <thead>
@@ -276,7 +276,7 @@
         <tr><td>Raw Materials</td><td>Contract</td><td>35</td><td>24d (65d)</td><td>2.9%</td><td>+0.5%</td><td>$1.19</td><td>+$0.12</td><td>+$15,689</td><td>+$14,091</td><td>+$9,765</td></tr>
         <tr class="alert-row"><td>Raw Materials</td><td>Spot</td><td>19</td><td>114d (65d)</td><td>84.2%</td><td>+15.1%</td><td>$5.35</td><td>-$0.70</td><td>-$193,793</td><td>-$508,516</td><td>-$2,418,297</td></tr>
         <tr class="zebra"><td>Packaging</td><td>Contract</td><td>8</td><td>27.5d (1,179d)</td><td>0.0%</td><td>+1.3%</td><td>$0.21</td><td>+$0.19</td><td>+$3,913</td><td>+$3,913</td><td>+$3,913</td></tr>
-        <tr class="good-row"><td>Packaging</td><td>Spot</td><td>15</td><td>142d (1,179d)</td><td>0.0%</td><td>+15.2%</td><td>$0.58</td><td>+$1.39</td><td>+$57,633</td><td>+$57,633</td><td>+$57,633</td></tr>
+        <tr class="good-row"><td>Packaging</td><td>Spot</td><td>15</td><td>142d (1,179d)</td><td>0.0%</td><td>+15.2%</td><td>$0.58</td><td>+$0.89</td><td>+$39,778</td><td>+$39,778</td><td>+$39,778</td></tr>
         <tr><td>MRO / Spare Parts</td><td>Contract</td><td>30</td><td>25d (1,301d)</td><td>0.0%</td><td>+1.5%</td><td>$0.23</td><td>+$0.24</td><td>+$16,029</td><td>+$16,029</td><td>+$16,029</td></tr>
         <tr class="good-row"><td>MRO / Spare Parts</td><td>Spot</td><td>10</td><td>107.5d (1,387d)</td><td>0.0%</td><td>+14.4%</td><td>$0.84</td><td>+$2.32</td><td>+$40,112</td><td>+$40,112</td><td>+$40,112</td></tr>
       </tbody>
@@ -309,7 +309,7 @@
         <h3>Explicit Decisions on Both Deliberate Brief Gaps</h3>
         <ul>
           <li><strong>Gap 1 (Write-off):</strong> Modeled $0 floor first, then Proportional (<code>ExcessDays/Days</code>), 25%, 50%, 100%. Excluding the 2 Raw Material capacity outliers (n=17), Spot still loses <strong>-$45.0K</strong> (0% WO) to <strong>-$148.0K</strong> (Prop.) / <strong>-$272.9K</strong> (100% WO).</li>
-          <li><strong>Gap 2 (Capacity):</strong> <em>Level 1:</em> 3 Spot POs individually exceed 100% capacity (<code>PO10072-P</code> 105.8%, <code>PO10139-S</code> 103.6%, <code>PO10156-N</code> 101.3%). <em>Level 2:</em> Shared daily occupancy (zero Jan-1 stock, OrderDate=receipt) peaks at <strong>197% P / 143% S / 123% N</strong> (Block, May) and <strong>140% P / 121% S / 111% N</strong> (Linear 50%, Feb–Mar).</li>
+          <li><strong>Gap 2 (Capacity):</strong> <em>Level 1:</em> 3 Spot POs individually exceed 100% capacity (<code>PO10072-P</code> 105.8%, <code>PO10139-S</code> 103.6%, <code>PO10156-N</code> 101.3%). <em>Level 2:</em> Shared daily occupancy (zero Jan-1 stock, OrderDate=receipt) peaks at <strong>197% P / 143% S / 123% N</strong> (Block, May) and <strong>140% P / 121% S / 111% N</strong> (Linear 50%, Feb–Mar). Without those 3 orders no center passes 100% (30% N / 39% S / 91% P): confirm they are not entry errors or split deliveries.</li>
         </ul>
       </div>
       <div class="card">
@@ -327,7 +327,7 @@
   </div>
 
   <div class="footer">
-    <span class="conf">Confidential — Technical Case Study Deliverable | Iluma Alliance</span>
+    <span class="conf">Technical Case Study — Candidate Submission</span>
     <span>Page 1 of 2</span>
   </div>
 </div>
@@ -456,7 +456,7 @@
   </div>
 
   <div class="footer">
-    <span class="conf">Confidential — Technical Case Study Deliverable | Iluma Alliance</span>
+    <span class="conf">Technical Case Study — Candidate Submission</span>
     <span>Page 2 of 2</span>
   </div>
 </div>
