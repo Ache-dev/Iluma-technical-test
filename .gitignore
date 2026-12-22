@@ -1,0 +1,30 @@
+# Local AI / agent tooling & brand archive (excluded from deliverable repo)
+.agent/
+.agents/
+.claude/
+.gemini/
+.impeccable/
+Style-Iluma.7z
+
+# Internal Spanish planning & notes (keep evaluator repo 100% English & clean)
+AGENTS.md
+PROJECT_PLAN.md
+BACKLOG.md
+CHANGELOG.md
+reports/
+
+# Python & Jupyter artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+~$*.xlsx
+*.tmp
