@@ -1,4 +1,4 @@
-"""Automated verification tests for TASK-2.2 (economics, write-off, capacity)."""
+"""Automated verification tests (economics, write-off, capacity)."""
 
 import numpy as np
 

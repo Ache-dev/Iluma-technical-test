@@ -1,4 +1,4 @@
-"""Independent arithmetic walkthrough verification and chart generation tests (TASK-2.3)."""
+"""Independent arithmetic walkthrough verification and chart generation tests."""
 
 from pathlib import Path
 

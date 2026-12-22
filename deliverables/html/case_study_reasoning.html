@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face { font-family: 'Larsseit'; src: url('../../assets/brand/fonts/Larsseit-Light.ttf'); font-weight: 300; }
+  @font-face { font-family: 'Larsseit'; src: url('../../assets/brand/fonts/Larsseit.otf'); font-weight: 400; }
+  @font-face { font-family: 'Larsseit'; src: url('../../assets/brand/fonts/Larsseit-Medium.otf'); font-weight: 500; }
+  @font-face { font-family: 'Larsseit'; src: url('../../assets/brand/fonts/_Larsseit-Bold.otf'); font-weight: 700; }
+
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Larsseit', 'Arial', sans-serif;
+    color: #1F2933;
+    background: #FFFFFF;
+    font-size: 8.6pt;
+    line-height: 1.34;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* Header Bar Page 1 (Dark Forest Green + White/Yellow Logo) */
+  .hero-header {
+    background: #1A322F;
+    color: #FFFFFF;
+    padding: 0.28in 0.48in 0.24in 0.48in;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hero-header .eyebrow {
+    display: inline-block;
+    background: #FAF36F;
+    color: #1A322F;
+    font-weight: 700;
+    font-size: 7.2pt;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  .hero-header h1 {
+    font-size: 16.5pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .hero-header .sub {
+    font-size: 8.6pt;
+    color: #D7DFDE;
+    margin-top: 3px;
+    font-weight: 300;
+  }
+  .hero-header img { height: 34px; }
+
+  /* Header Bar Page 2 (Clean White + Green Logo) */
+  .p2-header {
+    padding: 0.28in 0.48in 0.14in 0.48in;
+    border-bottom: 2px solid #1A322F;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .p2-header .eyebrow {
+    color: #1A322F;
+    font-weight: 700;
+    font-size: 7.4pt;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .p2-header h1 {
+    font-size: 15pt;
+    font-weight: 700;
+    color: #1A322F;
+    margin-top: 2px;
+  }
+  .p2-header img { height: 28px; }
+
+  .content {
+    padding: 0.20in 0.48in 0.48in 0.48in;
+    flex: 1;
+  }
+
+  .verdict {
+    background: #F4F5F5;
+    border-left: 4px solid #1A322F;
+    padding: 8px 12px;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 10px;
+    font-size: 8.5pt;
+  }
+  .verdict strong { color: #1A322F; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 11px;
+  }
+  .kpi {
+    border: 1px solid #C8C9C7;
+    border-radius: 5px;
+    padding: 7px 10px;
+    background: #FFFFFF;
+  }
+  .kpi.alert { border-top: 3px solid #B83A2D; }
+  .kpi.good { border-top: 3px solid #1A322F; }
+  .kpi.navy { border-top: 3px solid #0D2535; }
+  .kpi .k-label { font-size: 7.2pt; text-transform: uppercase; letter-spacing: 0.05em; color: #606060; font-weight: 700; }
+  .kpi .k-val { font-size: 13pt; font-weight: 700; margin: 2px 0; color: #1A322F; }
+  .kpi.alert .k-val { color: #B83A2D; }
+  .kpi .k-sub { font-size: 7.4pt; color: #606060; line-height: 1.25; }
+
+  h2 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1A322F;
+    margin: 9px 0 4px 0;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #C8C9C7;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.5pt;
+    margin: 5px 0 8px 0;
+  }
+  th {
+    background: #1A322F;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 4.5px 5px;
+    text-align: right;
+  }
+  th:nth-child(1), th:nth-child(2) { text-align: left; }
+  td {
+    padding: 4px 5px;
+    border-bottom: 1px solid #E2E4E3;
+    text-align: right;
+  }
+  td:nth-child(1), td:nth-child(2) { text-align: left; }
+  tr.zebra { background: #F8F9F9; }
+  tr.alert-row { background: #FBE9E7; font-weight: 700; color: #1F2933; }
+  tr.alert-row td { color: #8E251B; }
+  tr.good-row { background: #EDF3F1; font-weight: 700; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 6px 0 8px 0;
+  }
+  .card {
+    background: #F4F5F5;
+    border: 1px solid #D8DAD9;
+    border-radius: 5px;
+    padding: 7px 9px;
+    font-size: 7.8pt;
+  }
+  .card.alert-card { background: #FDF4F3; border-color: #E8C5C0; }
+  .card.good-card { background: #F1F6F4; border-color: #C4D6D1; }
+  .card h3 {
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: #1A322F;
+    margin-bottom: 3px;
+  }
+  .card.alert-card h3 { color: #B83A2D; }
+  .card ul { padding-left: 13px; }
+  .card li { margin-bottom: 2.5px; }
+
+  .guardrail {
+    margin-top: 7px;
+    background: #1A322F;
+    color: #FFFFFF;
+    border-radius: 4px;
+    padding: 6.5px 10px;
+    font-size: 7.9pt;
+  }
+  .guardrail span { color: #FAF36F; font-weight: 700; }
+
+  .diagram-box {
+    border: 1px solid #C8C9C7;
+    border-radius: 5px;
+    background: #FAFAFA;
+    padding: 6px;
+    margin: 5px 0 7px 0;
+    text-align: center;
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0.34in;
+    padding: 0 0.48in;
+    border-top: 1px solid #C8C9C7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.2pt;
+    color: #606060;
+    background: #FFFFFF;
+  }
+  .footer .conf { letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+  .hero-header { padding-top: 0.2in; padding-bottom: 0.16in; }
+  .verdict, .kpi-row { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: TASK 1 ==================== -->
+<div class="page">
+  <div class="hero-header">
+    <div>
+      <div class="eyebrow">TASK 1 — BUSINESS &amp; PROCUREMENT INTERPRETATION</div>
+      <h1>Are Opportunistic “Spot” Purchases Truly Profitable?</h1>
+      <div class="sub">Applied Data &amp; Analytics Integration Case Study &nbsp;|&nbsp; Scope: Jan–Sep 2024 (165 POs &rarr; 117 Complete Physical Orders)</div>
+    </div>
+    <img src="data:image/png;base64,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" alt="Iluma Alliance" />
+  </div>
+
+  <div class="content">
+    <div class="verdict">
+      <strong>Executive Verdict:</strong> Spot purchasing is <strong>structurally split by perishability and storage cost</strong>. On an apples-to-apples landed + holding cost basis, <strong>Raw Materials Spot loses money even at $0 write-off</strong> (-$193.8K; 84.2% expired), whereas <strong>Packaging (+$39.8K) and MRO / Spare Parts (+$40.1K) Spot genuinely create value</strong> with 0% expiry—provided order sizes respect warehouse capacity and price benchmarks.
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi alert">
+        <div class="k-label">Raw Materials Spot (n=19)</div>
+        <div class="k-val">-$193,793 <span style="font-size:8pt;font-weight:500;">(0% WO)</span></div>
+        <div class="k-sub">-$0.70/u median net; 84.2% (16/19) expired. Losses reach -$508.5K (Prop.) to -$2.42M (100% WO).</div>
+      </div>
+      <div class="kpi good">
+        <div class="k-label">Packaging &amp; MRO Spot (n=25)</div>
+        <div class="k-val">+$79,890 <span style="font-size:8pt;font-weight:500;">Net</span></div>
+        <div class="k-sub">+$0.89/u (Packaging) &amp; +$2.32/u (MRO) median. 0% expired; invariant across 0%–100% write-off.</div>
+      </div>
+      <div class="kpi navy">
+        <div class="k-label">Warehouse Capacity Risk</div>
+        <div class="k-val">3 / 3 Centers &gt;100%</div>
+        <div class="k-sub">3 single Spot orders &gt;100% capacity (P:106%, S:104%, N:101%); Block peaks 123%–197% (May).</div>
+      </div>
+    </div>
+
+    <h2>Claim 1 — Category Perishability &amp; Holding Cost Drive Spot Profitability (Apples-to-Apples)</h2>
+    <p style="font-size:7.9pt;color:#4A5568;margin-bottom:3px;">
+      <strong>Method:</strong> Effective Spot unit cost (<code>UnitPrice + Transport/Qty + Days&times;StorageRate</code>) is compared against a Contract total-cost baseline (<code>RefPrice + Cat. Median Contract Transport/u + Cat. Median Contract Days&times;StorageRate</code>). Direct benchmarks match the latest date &le; OrderDate (if none precedes the order, the earliest later one: 12 of 117; if the pair has none, the same material's Contract median price, else its benchmarks at other centers). Excludes 22 Logistics Services, 18 UNKNOWN, and 8 incomplete physical POs.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th><th>Mode</th><th>n</th><th>Med. Days (Shelf)</th><th>Expired</th><th>Med. Disc.</th><th>Med. Storage</th><th>Med. Net/u (0% WO)</th><th>Total Net (0% WO)</th><th>Total Net (Prop. WO)</th><th>Total Net (100% WO)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Raw Materials</td><td>Contract</td><td>35</td><td>24d (65d)</td><td>2.9%</td><td>+0.5%</td><td>$1.19</td><td>+$0.12</td><td>+$15,689</td><td>+$14,091</td><td>+$9,765</td></tr>
+        <tr class="alert-row"><td>Raw Materials</td><td>Spot</td><td>19</td><td>114d (65d)</td><td>84.2%</td><td>+15.1%</td><td>$5.35</td><td>-$0.70</td><td>-$193,793</td><td>-$508,516</td><td>-$2,418,297</td></tr>
+        <tr class="zebra"><td>Packaging</td><td>Contract</td><td>8</td><td>27.5d (1,179d)</td><td>0.0%</td><td>+1.3%</td><td>$0.21</td><td>+$0.19</td><td>+$3,913</td><td>+$3,913</td><td>+$3,913</td></tr>
+        <tr class="good-row"><td>Packaging</td><td>Spot</td><td>15</td><td>142d (1,179d)</td><td>0.0%</td><td>+15.2%</td><td>$0.58</td><td>+$0.89</td><td>+$39,778</td><td>+$39,778</td><td>+$39,778</td></tr>
+        <tr><td>MRO / Spare Parts</td><td>Contract</td><td>30</td><td>25d (1,301d)</td><td>0.0%</td><td>+1.5%</td><td>$0.23</td><td>+$0.24</td><td>+$16,029</td><td>+$16,029</td><td>+$16,029</td></tr>
+        <tr class="good-row"><td>MRO / Spare Parts</td><td>Spot</td><td>10</td><td>107.5d (1,387d)</td><td>0.0%</td><td>+14.4%</td><td>$0.84</td><td>+$2.32</td><td>+$40,112</td><td>+$40,112</td><td>+$40,112</td></tr>
+      </tbody>
+    </table>
+
+    <div class="two-col">
+      <div class="card alert-card">
+        <h3>Walkthrough — Value Destroyed: PO10005-S (Raw Materials)</h3>
+        <ul>
+          <li><strong>Amino Acid Blend (1,572 u, South):</strong> Quoted <strong>$6.54</strong> vs. $8.18 bench (<strong>20.0%</strong> headline discount).</li>
+          <li><strong>Full Cost:</strong> $6.54 + $0.48 freight ($754.74/1,572) + <strong>$9.21 storage</strong> (150d &times; $0.0614) = <strong>$16.23/u</strong> vs. $10.27/u Contract ref.</li>
+          <li><strong>Result:</strong> <strong>-$5.96/u (-$9,374 at 0% WO)</strong> + 108d past 42d shelf life (up to $10,281 write-off risk).</li>
+        </ul>
+      </div>
+      <div class="card good-card">
+        <h3>Walkthrough — Value Created: PO10011-N (Packaging)</h3>
+        <ul>
+          <li><strong>PP Woven Bags 25kg (1,203 u, North):</strong> Quoted <strong>$17.59</strong> vs. $21.39 bench (<strong>17.8%</strong> discount).</li>
+          <li><strong>Full Cost:</strong> $17.59 + $1.19 freight ($1,432.91/1,203) + <strong>$0.58 storage</strong> (172d &times; $0.0034) = <strong>$19.37/u</strong> vs. $21.97/u Contract ref.</li>
+          <li><strong>Result:</strong> <strong>+$2.61/u (+$3,135 net)</strong> with 862d shelf life remaining (<strong>0% expiry risk</strong>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-size:7.9pt;margin:5px 0 2px;"><strong>When Raw Materials Spot paid off:</strong> 6 of 19 before write-off, including all 3 used within shelf life (34–57 days); median break-even stay ≈ 76 days. <strong>Limit:</strong> PO10139-S alone is 71% of the loss (without it: -$56.4K).</p>
+
+    <h2>Claim 2 — Operational Control, Capacity Breaches &amp; Data Quality Amplify Spot Risk</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Explicit Decisions on Both Deliberate Brief Gaps</h3>
+        <ul>
+          <li><strong>Gap 1 (Write-off):</strong> Modeled $0 floor first, then Proportional (<code>ExcessDays/Days</code>), 25%, 50%, 100%. Excluding the 2 Raw Material capacity outliers (n=17), Spot still loses <strong>-$45.0K</strong> (0% WO) to <strong>-$148.0K</strong> (Prop.) / <strong>-$272.9K</strong> (100% WO).</li>
+          <li><strong>Gap 2 (Capacity):</strong> <em>Level 1:</em> 3 Spot POs individually exceed 100% capacity (<code>PO10072-P</code> 105.8%, <code>PO10139-S</code> 103.6%, <code>PO10156-N</code> 101.3%). <em>Level 2:</em> Shared daily occupancy (zero Jan-1 stock, OrderDate=receipt) peaks at <strong>197% P / 143% S / 123% N</strong> (Block, May) and <strong>140% P / 121% S / 111% N</strong> (Linear 50%, Feb–Mar). Without those 3 orders no center passes 100% (30% N / 39% S / 91% P): confirm they are not entry errors or split deliveries.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Data Quality (DQ-1..DQ-9) &amp; Confidence Limits</h3>
+        <ul>
+          <li><strong>Audited Anomalies:</strong> Normalized 16 leading-zero codes (<code>MAT-01004/01015</code>); flagged 2 Center mismatches, 1 Dec-2023 PO, 28 missing benchmarks, 2 Spot POs priced <em>above</em> benchmark (<code>PO10018-P</code>, <code>PO10122-S</code>), 1 expired Contract suspect (<code>PO10054-N</code>), 6 duplicate batches, and 40 non-storable POs with <code>DaysInStorage</code>.</li>
+          <li><strong>Confidence Limits:</strong> High confidence that long shelf life protects Packaging/MRO; moderate on the Raw Materials loss before write-off and on exact write-off/peak-occupancy dollars without opening stock, lead times, Q3 benchmarks, and actual disposal policy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guardrail">
+      <span>Actionable Procurement Guardrail:</span> Allow Spot buys in <strong>Packaging &amp; MRO</strong> (and restrict <strong>Raw Materials</strong>) via a pre-buy gate requiring: <strong>(1)</strong> net savings after holding cost &gt; $0, <strong>(2)</strong> projected stay &le; 80% of <code>ShelfLifeDays</code>, and <strong>(3)</strong> projected center occupancy &le; 85%.
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="conf">Technical Case Study — Candidate Submission</span>
+    <span>Page 1 of 2</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: TASK 2 ==================== -->
+<div class="page">
+  <div class="p2-header">
+    <div>
+      <div class="eyebrow">TASK 2 — DATA MODELING &amp; STRUCTURE</div>
+      <h1>Simple, Reusable &amp; Extensible Procurement Analytics Model</h1>
+    </div>
+    <img src="data:image/png;base64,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" alt="Iluma Alliance" />
+  </div>
+
+  <div class="content">
+    <p style="font-size:8.3pt;color:#2D3748;margin-bottom:6px;">
+      To make this evaluation repeatable across Procurement and combinable with other business units without rebuilding SAP pipelines, we propose a <strong>3-layer Lakehouse architecture</strong>: <strong>Raw/Landing</strong> (immutable SAP extracts preserving original keys), <strong>Conformed/Silver</strong> (canonical <code>MaterialCode</code>, <code>Center</code> reconciliation, physical vs. service flags, explicit <code>dq_flags</code>), and a clean <strong>Gold Star Schema</strong>:
+    </p>
+
+    <div class="diagram-box">
+      <svg width="705" height="196" viewBox="0 0 705 196" xmlns="http://www.w3.org/2000/svg" style="font-family:'Larsseit','Arial',sans-serif;">
+        <!-- Connectors -->
+        <line x1="175" y1="42" x2="265" y2="75" stroke="#8C9694" stroke-width="1.4"/>
+        <line x1="175" y1="100" x2="265" y2="95" stroke="#8C9694" stroke-width="1.4"/>
+        <line x1="175" y1="156" x2="265" y2="115" stroke="#8C9694" stroke-width="1.4"/>
+        <line x1="445" y1="75" x2="520" y2="42" stroke="#8C9694" stroke-width="1.4"/>
+        <line x1="445" y1="95" x2="520" y2="100" stroke="#8C9694" stroke-width="1.4"/>
+        <line x1="445" y1="115" x2="520" y2="156" stroke="#8C9694" stroke-width="1.4"/>
+
+        <!-- Left: Dimensions (Navy #0D2535) -->
+        <rect x="8" y="14" width="167" height="54" rx="5" fill="#0D2535"/>
+        <text x="18" y="31" fill="#FAF36F" font-size="9" font-weight="700">dim_material (SCD2)</text>
+        <text x="18" y="44" fill="#FFFFFF" font-size="7.5">canonical_material_code, category,</text>
+        <text x="18" y="56" fill="#D7DFDE" font-size="7.5">is_physical, shelf_life, storage_rate</text>
+
+        <rect x="8" y="74" width="167" height="50" rx="5" fill="#0D2535"/>
+        <text x="18" y="91" fill="#FAF36F" font-size="9" font-weight="700">dim_center</text>
+        <text x="18" y="104" fill="#FFFFFF" font-size="7.5">center_code, business_unit_key,</text>
+        <text x="18" y="116" fill="#D7DFDE" font-size="7.5">storage_capacity, zone_type</text>
+
+        <rect x="8" y="132" width="167" height="50" rx="5" fill="#0D2535"/>
+        <text x="18" y="149" fill="#FAF36F" font-size="9" font-weight="700">dim_buying_mode</text>
+        <text x="18" y="162" fill="#FFFFFF" font-size="7.5">sap_doc_type, analytical_mode,</text>
+        <text x="18" y="174" fill="#D7DFDE" font-size="7.5">classification_rule (replaces manual)</text>
+
+        <!-- Center: Core Fact (Forest Green #1A322F) -->
+        <rect x="265" y="42" width="180" height="112" rx="6" fill="#1A322F" stroke="#FAF36F" stroke-width="1.5"/>
+        <text x="277" y="61" fill="#FAF36F" font-size="9.5" font-weight="700">fact_purchase_order_line</text>
+        <text x="277" y="75" fill="#FFFFFF" font-size="7.7">PK: po_line_key | po_number</text>
+        <text x="277" y="88" fill="#D7DFDE" font-size="7.5">FK: material, center, supplier, negotiator,</text>
+        <text x="277" y="100" fill="#D7DFDE" font-size="7.5">buying_mode, business_unit, order/GR date</text>
+        <text x="277" y="114" fill="#FFFFFF" font-size="7.5">Measures: order_qty, base_uom,</text>
+        <text x="277" y="126" fill="#FFFFFF" font-size="7.5">unit_price_usd, batch_number</text>
+        <text x="277" y="140" fill="#FAF36F" font-size="7.5">Governance: dq_status_flag</text>
+
+        <!-- Right: Extensible Supporting Facts -->
+        <rect x="520" y="14" width="177" height="54" rx="5" fill="#F1F6F4" stroke="#1A322F" stroke-width="1.2"/>
+        <text x="530" y="31" fill="#1A322F" font-size="8.8" font-weight="700">fact_order_cost_component</text>
+        <text x="530" y="44" fill="#1F2933" font-size="7.4">Narrow: cost_type (Purchase, Freight,</text>
+        <text x="530" y="56" fill="#606060" font-size="7.4">Storage, WriteOff, Duties) + cost_basis</text>
+
+        <rect x="520" y="74" width="177" height="50" rx="5" fill="#F1F6F4" stroke="#1A322F" stroke-width="1.2"/>
+        <text x="530" y="91" fill="#1A322F" font-size="8.8" font-weight="700">fact_batch_inventory_snapshot</text>
+        <text x="530" y="104" fill="#1F2933" font-size="7.4">Daily grain: qty_on_hand, qty_consumed,</text>
+        <text x="530" y="116" fill="#606060" font-size="7.4">qty_expired_written_off (solves capacity)</text>
+
+        <rect x="520" y="132" width="177" height="50" rx="5" fill="#F1F6F4" stroke="#1A322F" stroke-width="1.2"/>
+        <text x="530" y="149" fill="#1A322F" font-size="8.8" font-weight="700">fact_price_benchmark</text>
+        <text x="530" y="162" fill="#1F2933" font-size="7.4">Grain: material &times; center &times; eff_date,</text>
+        <text x="530" y="174" fill="#606060" font-size="7.4">price_type (Planned/Market), ref_price</text>
+      </svg>
+    </div>
+
+    <h2>How the Structure Handles Future Extensions Without Rework</h2>
+    <div class="three-col">
+      <div class="card good-card">
+        <h3>1. New Cost Components</h3>
+        <p><code>fact_order_cost_component</code> uses a vertical layout (<code>cost_type</code>, <code>cost_basis</code> = Actual vs. Modeled, <code>assumption_version</code>). Adding customs duties, insurance, working capital, or disposal costs requires <strong>zero new columns</strong> and breaks no existing queries.</p>
+      </div>
+      <div class="card">
+        <h3>2. New Materials &amp; Centers</h3>
+        <p>Adding categories, materials, or warehouses is a pure row insert into <code>dim_material</code> (SCD2 preserves historical shelf life &amp; storage rates) and <code>dim_center</code> (adding <code>storage_zone_type</code> for non-fungible bulk/cold/MRO capacity).</p>
+      </div>
+      <div class="card">
+        <h3>3. Cross-BU Integration</h3>
+        <p>Conformed <code>business_unit_key</code>, <code>canonical_material_code</code>, standardized <code>base_uom</code>, and USD conversion enable cross-BU spend &amp; warehouse consolidation without SAP material-code collisions.</p>
+      </div>
+    </div>
+
+    <h2>Entity Design Summary (Mapping Task 1 DQ Findings to Schema Controls)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">Table</th><th style="width:22%;">Grain</th><th style="width:54%;text-align:left;">How It Resolves Task 1 Anomalies &amp; Analytical Gaps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>fact_purchase_order_line</code></td><td>1 row / PO line</td><td style="text-align:left;">Separates <code>order_date_key</code> vs. <code>delivery_date_key</code> (DQ-3), retains raw/canonical codes (DQ-1), and tracks <code>dq_status_flag</code>.</td></tr>
+        <tr class="zebra"><td><code>fact_order_cost_component</code></td><td>1 row / PO &times; cost type</td><td style="text-align:left;">Isolates actual vs. modeled write-off &amp; holding costs cleanly; prevents non-storable services (DQ-5) from entering storage sums.</td></tr>
+        <tr><td><code>fact_batch_inventory_snapshot</code></td><td>1 row / batch &times; center &times; day</td><td style="text-align:left;">Decouples purchasing from physical warehouse lifecycle; enables true shared capacity occupancy &amp; exact batch spoilage tracking.</td></tr>
+        <tr class="zebra"><td><code>dim_material</code> / <code>dim_center</code></td><td>Material (SCD2) / Center</td><td style="text-align:left;">Enforces <code>is_physical_storable</code>, resolves <code>UNKNOWN</code> master gaps (DQ-5), and models zone-specific capacity limits (DQ-6).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="two-col" style="margin-top:7px;">
+      <div class="card">
+        <h3>Key Data Questions Guiding the Model</h3>
+        <ul>
+          <li><strong>1. Date semantics:</strong> Is <code>OrderDate</code> PO creation or physical goods receipt (GR)? Determines when storage starts and clarifies <code>PO10088-S</code>.</li>
+          <li><strong>2. BuyingMode governance:</strong> Which deterministic SAP rule (doc type, outline agreement) can replace manual tagging (DQ-8)?</li>
+          <li><strong>3. Batch granularity:</strong> Why does <code>BatchNumber</code> repeat across distinct POs and centers (DQ-9)—supplier lot vs. internal stock key?</li>
+          <li><strong>4. Capacity fungibility:</strong> Is center capacity shared across all categories or partitioned into silos, tanks, and MRO racks?</li>
+          <li><strong>5. Non-storable fields:</strong> What does <code>DaysInStorage</code> measure on Logistics Services (invoice/receipt lag), and who owns <code>UNKNOWN</code> master cleanup?</li>
+          <li><strong>6. Authoritative center &amp; write-off policy:</strong> Which field wins on Center conflicts (DQ-2), and what is the real accounting policy for expired lots?</li>
+        </ul>
+      </div>
+      <div class="card good-card">
+        <h3>Recommended Tooling by Use Case</h3>
+        <ul>
+          <li><strong>SQL + dbt (Existing Data Lakehouse):</strong> Version-controlled Raw &rarr; Silver &rarr; Gold transformations with automated DQ tests (canonical <code>MAT-XXXX</code> format, <code>Center</code> consistency, non-null cost checks, shelf-life/capacity guardrails).</li>
+          <li><strong>Python + Jupyter Notebooks:</strong> Reproducible exploratory analysis, write-off and concurrent capacity sensitivity simulations, and outlier diagnostics.</li>
+          <li><strong>Excel / Power BI on Gold Mart:</strong> Lightweight self-service <em>“Spot Go / No-Go”</em> simulator for category buyers—calculating landed + holding cost, shelf-life margin, and live center occupancy <em>before</em> issuing a Spot PO.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="conf">Technical Case Study — Candidate Submission</span>
+    <span>Page 2 of 2</span>
+  </div>
+</div>
+
+</body>
+</html>
